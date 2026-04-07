@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="card shadow p-4 text-center">
+<h6>Total Employees</h6>
+<h2>{{ total_employees }}</h2>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card shadow p-4 text-center">
+<h6>Attendance Records</h6>
+<h2>{{ total_attendance }}</h2>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card shadow p-4 text-center">
+<h6>Performance Reviews</h6>
+<h2>{{ total_reviews }}</h2>
+</div>
+</div>
+
+</div>
+
+<div class="row mt-4">
+
+<div class="col-md-6">
+<div class="card shadow p-4">
+
+<h5>Performance Analytics</h5>
+
+<canvas id="barChart"></canvas>
+
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="card shadow p-4">
+
+<h5>Employees by Department</h5>
+
+<canvas id="pieChart"></canvas>
+
+</div>
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+new Chart(document.getElementById('barChart'), {
+type: 'bar',
+data: {
+labels: ['Low','Medium','High'],
+datasets: [{
+label: 'Performance',
+data: [{{ low }}, {{ medium }}, {{ high }}],
+backgroundColor:['#dc3545','#ffc107','#198754']
+}]
+}
+});
+
+new Chart(document.getElementById('pieChart'), {
+type: 'pie',
+data: {
+labels: {{ dept_labels|safe }},
+datasets: [{
+data: {{ dept_values|safe }},
+backgroundColor:['#0d6efd','#dc3545','#ffc107','#198754','#6f42c1']
+}]
+}
+});
+
+</script>
+
+{% endblock %}

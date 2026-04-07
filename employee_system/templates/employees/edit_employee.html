@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Edit Employee</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-3">
+<label>Name</label>
+<input type="text" name="name" class="form-control" value="{{ employee.name }}">
+</div>
+
+<div class="mb-3">
+<label>Email</label>
+<input type="email" name="email" class="form-control" value="{{ employee.email }}">
+</div>
+
+<div class="mb-3">
+<label>Department</label>
+<input type="text" name="department" class="form-control" value="{{ employee.department }}">
+</div>
+
+<div class="mb-3">
+<label>Position</label>
+<input type="text" name="position" class="form-control" value="{{ employee.position }}">
+</div>
+
+<div class="mb-3">
+<label>Salary</label>
+<input type="number" name="salary" class="form-control" value="{{ employee.salary }}">
+</div>
+
+<div class="mb-3">
+<label>Date Joined</label>
+<input type="date" name="date_joined" class="form-control" value="{{ employee.date_joined }}">
+</div>
+
+<button class="btn btn-success">Update Employee</button>
+
+</form>
+
+{% endblock %}

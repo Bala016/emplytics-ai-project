@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Welcome {{ employee.name }}</h2>
+
+<h3>Your Performance Reviews</h3>
+
+<table class="table table-bordered">
+
+<tr>
+<th>Rating</th>
+<th>Projects Completed</th>
+<th>Manager Feedback</th>
+<th>Review Date</th>
+</tr>
+
+{% for p in performance %}
+
+<tr>
+<td>{{ p.rating }}</td>
+<td>{{ p.projects_completed }}</td>
+<td>{{ p.manager_feedback }}</td>
+<td>{{ p.review_date }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<h3>Your Attendance</h3>
+
+<table class="table table-bordered">
+
+<tr>
+<th>Date</th>
+<th>Status</th>
+</tr>
+
+{% for a in attendance %}
+
+<tr>
+<td>{{ a.date }}</td>
+<td>{{ a.status }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

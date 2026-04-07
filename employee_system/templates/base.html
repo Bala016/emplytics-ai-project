@@ -1,0 +1,174 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+    <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+<head>
+
+<title>Emplytics AI</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+background:linear-gradient(135deg,#eef2f7,#dfe9f3);
+font-family:'Segoe UI',sans-serif;
+}
+
+.sidebar{
+height:100vh;
+width:250px;
+position:fixed;
+left:-250px;   /* hidden by default */
+top:0;
+background:linear-gradient(180deg,#0f2027,#203a43,#2c5364);
+color:white;
+padding-top:20px;
+transition:0.3s;
+z-index:1000;
+}
+
+.sidebar.active{
+left:0;
+}
+
+.menu-btn{
+position:fixed;
+top:15px;
+left:15px;
+background:#2c5364;
+color:white;
+border:none;
+font-size:20px;
+padding:8px 12px;
+border-radius:8px;
+cursor:pointer;
+z-index:1100;
+}
+
+.menu-btn:hover{
+background:#203a43;
+}
+
+.sidebar h4{
+text-align:center;
+margin-bottom:30px;
+font-weight:bold;
+}
+
+.sidebar img{
+display:block;
+margin:0 auto 10px;
+}
+
+.sidebar a{
+display:block;
+color:#cfd8dc;
+padding:12px 20px;
+text-decoration:none;
+border-left:3px solid transparent;
+transition:0.3s;
+}
+
+.sidebar a:hover{
+background:rgba(255,255,255,0.1);
+color:white;
+border-left:3px solid #00c6ff;
+}
+
+.main{
+margin-left:0;
+padding:25px;
+transition:0.3s;
+}
+
+/* Header */
+.header{
+background:white;
+padding:15px;
+border-radius:12px;
+margin-bottom:20px;
+font-size:22px;
+font-weight:600;
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Cards */
+.card-box{
+background:white;
+padding:20px;
+border-radius:12px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card-box:hover{
+transform:translateY(-5px);
+}
+
+/* Buttons */
+.btn-custom{
+background:#2c5364;
+color:white;
+border:none;
+}
+
+.btn-custom:hover{
+background:#203a43;
+}
+
+.logo{
+width:90px;
+height:90px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid white;
+box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h4>
+<img src="{% static 'images/logo.png' %}" class="logo">
+Emplytics AI
+</h4>
+
+<a href="/dashboard/">📊 Dashboard</a>
+<a href="/employees/">👥 Employees</a>
+<a href="/attendance/">🗓 Attendance</a>
+<a href="/performance/">📈 Performance</a>
+<a href="/prediction/">🤖 Prediction</a>
+<a href="/admin/">⚙ Admin</a>
+<a href="/logout/">🚪 Logout</a>
+
+</div>
+
+<div class="main">
+
+<div class="header">
+<img src="{% static 'images/logo.png' %}" width="35" style="margin-right:10px;">
+Emplytics AI Dashboard
+</div>
+
+{% block content %}{% endblock %}
+
+</div>
+<script>
+function toggleSidebar(){
+    document.querySelector(".sidebar").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

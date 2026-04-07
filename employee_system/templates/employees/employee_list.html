@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h2 class="mb-4">Employee List</h2>
+
+<form method="get" class="mb-3 row g-2 align-items-center">
+  <div class="col-auto">
+    <input type="text" name="q" class="form-control" placeholder="Search by name, email, department, or position" value="{{ query|default:'' }}">
+  </div>
+  <div class="col-auto">
+    <button type="submit" class="btn btn-outline-primary">Search</button>
+    <a href="{% url 'employees' %}" class="btn btn-outline-secondary">Reset</a>
+  </div>
+</form>
+
+<!-- Top Buttons -->
+
+<div class="mb-3">
+
+<a href="{% url 'add_employee' %}" class="btn btn-primary">
+Add Employee
+</a>
+
+<a href="/export/employees/" class="btn btn-success">
+Download Employee Report (Excel)
+</a>
+
+</div>
+
+<table class="table table-bordered table-striped">
+
+<thead class="table-dark">
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Department</th>
+<th>Position</th>
+<th>Salary</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for emp in employees %}
+
+<tr>
+
+<td>{{ emp.name }}</td>
+<td>{{ emp.email }}</td>
+<td>{{ emp.department }}</td>
+<td>{{ emp.position }}</td>
+<td>{{ emp.salary }}</td>
+
+<td>
+
+<a href="/edit_employee/{{ emp.id }}/" class="btn btn-warning btn-sm">
+Edit
+</a>
+
+<a href="/delete_employee/{{ emp.id }}/" class="btn btn-danger btn-sm">
+Delete
+</a>
+
+<a href="/employee/{{ emp.id }}/" class="btn btn-info btn-sm">
+Profile
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="6" class="text-center">
+No Employees Found
+</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

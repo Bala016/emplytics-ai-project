@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Add Employee</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-3">
+<label>Name</label>
+<input type="text" name="name" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Email</label>
+<input type="email" name="email" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Department</label>
+<input type="text" name="department" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Position</label>
+<input type="text" name="position" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Salary</label>
+<input type="number" name="salary" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Date Joined</label>
+<input type="date" name="date_joined" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Password</label>
+<input type="password" name="password" class="form-control" required>
+</div>
+
+<button type="submit" class="btn btn-success">Save Employee</button>
+
+</form>
+
+{% endblock %}

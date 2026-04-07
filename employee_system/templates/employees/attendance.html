@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Employee Attendance</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-3">
+<label>Select Employee</label>
+<select name="employee_id" class="form-control">
+
+{% for emp in employees %}
+
+<option value="{{ emp.id }}">{{ emp.name }}</option>
+
+{% endfor %}
+
+</select>
+</div>
+
+<div class="mb-3">
+<label>Date</label>
+<input type="date" name="date" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Status</label>
+
+<select name="status" class="form-control">
+<option value="Present">Present</option>
+<option value="Absent">Absent</option>
+</select>
+
+</div>
+
+{% if error %}
+<div class="alert alert-danger">
+    {{ error }}
+</div>
+{% endif %}
+
+<button class="btn btn-success">Save Attendance</button>
+
+</form>
+
+<hr>
+
+<h3>Attendance Records</h3>
+
+<table class="table table-bordered">
+
+<tr>
+<th>Employee</th>
+<th>Date</th>
+<th>Status</th>
+</tr>
+
+{% for a in attendance %}
+
+<tr>
+
+<td>{{ a.employee.name }}</td>
+<td>{{ a.date }}</td>
+<td>{{ a.status }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

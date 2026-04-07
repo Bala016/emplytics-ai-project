@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Employee Performance Review</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-3">
+<label>Select Employee</label>
+<select name="employee_id" class="form-control">
+
+{% for emp in employees %}
+
+<option value="{{ emp.id }}">{{ emp.name }}</option>
+
+{% endfor %}
+
+</select>
+</div>
+
+<div class="mb-3">
+<label>Performance Rating (1-10)</label>
+<input type="number" name="rating" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Projects Completed</label>
+<input type="number" name="projects_completed" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Manager Feedback</label>
+<textarea name="manager_feedback" class="form-control"></textarea>
+</div>
+
+<div class="mb-3">
+<label>Review Date</label>
+<input type="date" name="review_date" class="form-control">
+</div>
+
+<button class="btn btn-success">Save Review</button>
+
+</form>
+
+<hr>
+
+<h3>Performance Records</h3>
+
+<table class="table table-bordered">
+
+<tr>
+<th>Employee</th>
+<th>Rating</th>
+<th>Projects</th>
+<th>Feedback</th>
+<th>Date</th>
+</tr>
+
+{% for p in performance %}
+
+<tr>
+
+<td>{{ p.employee.name }}</td>
+<td>{{ p.rating }}</td>
+<td>{{ p.projects_completed }}</td>
+<td>{{ p.manager_feedback }}</td>
+<td>{{ p.review_date }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
